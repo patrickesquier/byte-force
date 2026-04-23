@@ -1,0 +1,88 @@
+/* Kanbanzera — design tokens */
+:root {
+  /* Paper / ink palette — warm academic neutrals */
+  --paper: #FAF7F2;
+  --paper-2: #F3EEE5;
+  --paper-3: #EAE3D5;
+  --rule: #DED5C3;
+  --rule-strong: #C6BBA4;
+  --ink: #1A1915;
+  --ink-2: #3A372F;
+  --ink-3: #6B6657;
+  --ink-4: #9A9382;
+
+  /* Accent (oklch, muted terracotta) */
+  --accent: oklch(0.58 0.08 45);
+  --accent-2: oklch(0.52 0.09 45);
+  --accent-soft: oklch(0.92 0.025 45);
+
+  /* Status hues — all same chroma/lightness band */
+  --todo:   oklch(0.68 0.06 250);
+  --doing:  oklch(0.70 0.08 75);
+  --done:   oklch(0.62 0.07 150);
+  --late:   oklch(0.60 0.10 25);
+
+  --todo-bg:   oklch(0.95 0.015 250);
+  --doing-bg:  oklch(0.95 0.025 75);
+  --done-bg:   oklch(0.95 0.02 150);
+  --late-bg:   oklch(0.95 0.025 25);
+
+  /* Type */
+  --font-display: "Instrument Serif", "Fraunces", Georgia, serif;
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Radii + shadow */
+  --r-sm: 4px;
+  --r-md: 8px;
+  --r-lg: 12px;
+  --shadow-sm: 0 1px 0 rgba(26, 25, 21, 0.04), 0 1px 2px rgba(26, 25, 21, 0.06);
+  --shadow-md: 0 2px 4px rgba(26, 25, 21, 0.04), 0 8px 24px rgba(26, 25, 21, 0.06);
+  --shadow-lg: 0 10px 30px rgba(26, 25, 21, 0.10), 0 2px 6px rgba(26, 25, 21, 0.06);
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "ss01", "cv11";
+}
+
+button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+input, textarea, select { font-family: inherit; color: inherit; }
+
+::selection { background: var(--accent-soft); color: var(--ink); }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--rule); border-radius: 5px; }
+::-webkit-scrollbar-thumb:hover { background: var(--rule-strong); }
+
+/* Utilities */
+.mono { font-family: var(--font-mono); font-feature-settings: "zero"; }
+.serif { font-family: var(--font-display); font-weight: 400; }
+.caps { text-transform: uppercase; letter-spacing: 0.08em; font-size: 11px; font-weight: 500; }
+
+/* Density tweak */
+.density-compact { --pad: 10px; --card-pad: 10px; --row-h: 32px; }
+.density-comfortable { --pad: 14px; --card-pad: 14px; --row-h: 40px; }
+
+/* Typography variants */
+[data-typo="editorial"] {
+  --font-display: "Instrument Serif", Georgia, serif;
+  --font-sans: "Geist", system-ui, sans-serif;
+}
+[data-typo="modern"] {
+  --font-display: "Geist", system-ui, sans-serif;
+  --font-sans: "Geist", system-ui, sans-serif;
+}
+[data-typo="classical"] {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Geist", system-ui, sans-serif;
+}
